@@ -8,7 +8,7 @@ obs: uint8 (64, 64, 3), камера привязана к машине.
 """
 import numpy as np
 
-from render import Renderer
+from env.render import Renderer
 
 ACTIONS = [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)]
 
