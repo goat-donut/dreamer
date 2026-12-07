@@ -1,10 +1,10 @@
 """
-Мини-гонка с видом сверху.
+Мини-гонка с видом сверху
     env = RaceEnv()
     obs, info = env.reset()
     obs, reward, terminated, truncated, info = env.step(action)
-obs: uint8 (64, 64, 3), камера привязана к машине.
-Действия: 0 ничего, 1 газ, 2 тормоз, 3 влево, 4 вправо.
+obs: uint8 (64, 64, 3), камера привязана к машине
+Действия: 0 ничего, 1 газ, 2 тормоз, 3 влево, 4 вправо
 """
 import numpy as np
 
@@ -40,7 +40,9 @@ class RaceEnv:
     def reset(self):
         if len(self.track) == 0 or self.track_seed is None:
             s = self.track_seed if self.track_seed is not None else self.rng.integers(1 << 31)
-            self.track = make_track(np.random.default_rng(s), self.twist)
+            lo, hi = np.broadcast_to(self.twist, 2)
+            self.cur_twist = float(self.rng.uniform(lo, hi))
+            self.track = make_track(np.random.default_rng(s), self.cur_twist)
             self.renderer.set_track(self.track)
 
         n = len(self.track)
@@ -84,7 +86,7 @@ class RaceEnv:
         return self.renderer.view(self.pos, self.heading, self.speed, self.obs_size)
 
     def _info(self):
-        return {"speed": self.speed, "laps": self.progress / len(self.track)}
+        return {"speed": self.speed, "laps": self.progress / len(self.track), "twist": self.cur_twist}
 
 
 def make_track(rng, twist):
