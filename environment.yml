@@ -1,0 +1,10 @@
+name: dreamer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pillow
+  - pytorch
+  - wandb
+  - matplotlib
