@@ -2,7 +2,6 @@
 Оценка агента на новых трассах разной извилистости.
 """
 import argparse
-import json
 
 import numpy as np
 import torch
@@ -47,12 +46,10 @@ def main():
     p.add_argument("--twists", type=float, nargs="+", default=[0.5, 1.0, 1.5, 2.0])
     p.add_argument("--episodes", type=int, default=8)
     p.add_argument("--greedy", action="store_true", help="самое вероятное действие вместо сэмпла")
-    p.add_argument("--json", default=None, help="куда сохранить результаты")
     args = p.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(0)
-    results = []
     for path in args.ckpts:
         agent, step = load_agent(path, device)
         print(f"\n{path} (шаг {step})")
@@ -60,11 +57,6 @@ def main():
         for twist in args.twists:
             ret, crash, laps = evaluate(agent, twist, args.episodes, greedy=args.greedy)
             print(f"{twist:6.2f} {ret:8.1f} {crash:7.0%} {laps:6.2f}", flush=True)
-            results.append({"ckpt": path, "step": step, "twist": twist,
-                            "return": float(ret), "crash": float(crash), "laps": float(laps)})
-    if args.json:
-        with open(args.json, "w") as f:
-            json.dump(results, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
