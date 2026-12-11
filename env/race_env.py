@@ -56,6 +56,8 @@ class RaceEnv:
         return self._obs(), self._info()
 
     def step(self, action):
+        if not 0 <= int(action) < len(ACTIONS):  # иначе -1 молча станет последним действием
+            raise ValueError(f"действие {action} вне 0..{len(ACTIONS) - 1}")
         gas, steer = ACTIONS[int(action)]
         if gas > 0:
             self.speed += ACCEL
