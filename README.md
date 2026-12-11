@@ -184,7 +184,3 @@ python -m viz.dream runs/dreamer/ckpt.pt
 ```bash
 python -m viz.plots runs/dreamer/ckpt.pt --log runs/dreamer/log.jsonl
 ```
-
-```bash
-python -m viz.scheme runs/dreamer/ckpt.pt
-```

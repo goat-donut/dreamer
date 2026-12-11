@@ -35,7 +35,7 @@ python -m scripts.train --out runs/kaggle --twist 1.0 --hours 11 --wandb dreamer
 
 ## Как проверял
 
-Первая проверка по логу обучения. Лог обеих сессий лежит в `runs/kaggle2/log.jsonl`.
+Первая проверка по логу обучения. Лог обеих сессий (`runs/kaggle2/log.jsonl`) в репозиторий не выложен, его графики есть в [media/training.png](../media/training.png) и в wandb.
 
 | Шаги среды | Эпизодов | Средняя награда | Вылеты |
 |---|---|---|---|
