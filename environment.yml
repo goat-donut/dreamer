@@ -8,3 +8,4 @@ dependencies:
   - pytorch
   - wandb
   - matplotlib
+  - pytest
